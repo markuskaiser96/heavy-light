@@ -304,10 +304,20 @@ Entscheidungen mit Markus (ersetzen die Vorschläge in Abschnitt 2, wo sie abwei
   gedimmten, auf dunkler Kachel). `npm run icon` (`build/render-icon.js`, rendert mit Electron) erzeugt daraus
   `build/icon-mac.png` (Kachel 824 px mit Rand, wie macOS es erwartet) und `build/icon-win.png` (randlos); beide PNGs sind
   eingecheckt, electron-builder macht daraus icns/ico. Nach Änderungen am SVG `npm run icon` laufen lassen.
-Befehle: `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run dist`. Aufbau siehe `README.md`.
+- **Doku-Aufteilung** (seit 1.12.2026): `README.md` ist reine Anwender-Info (was kann die App, Installation, erste
+  Schritte, FAQ) mit drei Screenshots aus `docs/screenshots/`. Alles für Entwickler (aus dem Quelltext starten, Befehle,
+  Aufbau, Umgebungsvariablen, Build, Release, Screenshots neu erzeugen) steht in `CONTRIBUTING.md`. Bei neuen Funktionen
+  README („What it can do") mitpflegen, bei sichtbaren Änderungen an Scenes/Flows/Effects die Screenshots neu erzeugen.
+- **Hänger nach „Dennoch öffnen"** (1.12.2026, macOS 26.5.2): Nach der Passworteingabe im Gatekeeper-Dialog startete die
+  App erst nach Sperren/Entsperren des Macs (einmal 63 min gewartet). Laut Log ein macOS-Fehler: Nach „Passwort
+  verwenden" (statt Touch ID) liefert `coreauthd` das Ergebnis nicht an `syspolicyd`; die App steht solange in
+  `_dyld_start`. Nicht Rosetta, nicht Netzwerk, nicht XProtect. Steht in der FAQ des README (Sperren/Entsperren, Touch ID,
+  `xattr -dr com.apple.quarantine`). Ob Touch ID den Fehler vermeidet, ist nicht getestet. Endgültig weg nur mit
+  Developer-ID und Notarisierung.
+Befehle: `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run dist`. Aufbau siehe `CONTRIBUTING.md`.
 Entwicklungshilfen (Umgebungsvariablen): `HEAVYLIGHT_NO_OUTPUT=1` (Art-Net aus), `HEAVYLIGHT_FRESH=1` (Demo-Show statt
 letzter Datei), `HEAVYLIGHT_VIEW=stage|looks|effects|chasers|midi|live|assistant|about`, `HEAVYLIGHT_SHOT=/pfad.png` (Screenshot im unsichtbaren Fenster und beenden,
-Wartezeit per `HEAVYLIGHT_SHOT_DELAY` in ms).
+Wartezeit per `HEAVYLIGHT_SHOT_DELAY` in ms), `HEAVYLIGHT_SIZE=1920x1200` (Fenstergröße, für die README-Screenshots).
 
 Hardware-Test am 18.11.2026 durch Markus: funktioniert einwandfrei. Beobachtung von Markus: Die Terminal-App, aus der
 die App gestartet wird (Standard-Terminal von macOS), muss unter **„Eingabeüberwachung“** eingetragen sein. Unter

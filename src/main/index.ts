@@ -74,9 +74,11 @@ function startEngine(): void {
 
 function createWindow(): void {
   const mac = process.platform === 'darwin'
+  // Development aid: HEAVYLIGHT_SIZE=1920x1200 opens the window in this size, for screenshots.
+  const size = /^(\d+)x(\d+)$/.exec(process.env.HEAVYLIGHT_SIZE ?? '')
   window = new BrowserWindow({
-    width: 1480,
-    height: 920,
+    width: size ? Number(size[1]) : 1480,
+    height: size ? Number(size[2]) : 920,
     minWidth: 1100,
     minHeight: 680,
     backgroundColor: '#0d0e14',
