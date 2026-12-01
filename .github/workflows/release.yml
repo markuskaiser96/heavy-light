@@ -6,15 +6,25 @@ on:
   push:
     tags: ['v*']
 
-permissions:
-  contents: write
-
 jobs:
-  mac:
-    runs-on: macos-latest
+  build:
+    strategy:
+      matrix:
+        include:
+          - name: mac
+            os: macos-latest
+            files: dist/*.dmg
+          - name: windows
+            os: windows-latest
+            files: dist/*.exe
+    name: Build for ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -32,7 +42,25 @@ jobs:
       - run: npm test
       - run: npm run dist
 
-      - name: Publish the release
-        env:
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+          compression-level: 0
+
+  # One release with the builds of all systems, and only if every one of them worked.
+  publish:
+    name: Publish the release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: builds
+          merge-multiple: true
+      - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.dmg --title "HeavyLight ${GITHUB_REF_NAME#v}" --generate-notes --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" builds/* --repo "$GITHUB_REPOSITORY" --title "HeavyLight ${GITHUB_REF_NAME#v}" --generate-notes --verify-tag

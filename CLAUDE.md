@@ -294,6 +294,12 @@ Entscheidungen mit Markus (ersetzen die Vorschläge in Abschnitt 2, wo sie abwei
   `electron-updater` umstellen. `HEAVYLIGHT_UPDATE=1.2.3` täuscht eine neue Version vor, `HEAVYLIGHT_VIEW=about` öffnet
   den Dialog. Noch nicht geprüft: der Workflow selbst (läuft erst mit dem ersten Tag) und die echte Abfrage aus einer
   installierten App gegen ein vorhandenes Release.
+- **Windows-Build** (seit 1.12.2026): `win`/`nsis` in `electron-builder.yml` (x64, unsigniert, SmartScreen-Warnung). Die
+  Release-Action baut jetzt als Matrix auf macOS und Windows und veröffentlicht erst in einem dritten Job, wenn beide
+  Builds geklappt haben. Der Installer lässt sich auch auf dem Mac bauen (`npx electron-builder --win --x64 --publish never`,
+  lädt beim ersten Mal NSIS von GitHub). Kein virtueller MIDI-Port unter Windows (loopMIDI nötig, Hinweis im Live-Tab).
+  **Unter Windows noch nichts getestet**: Start, Oberfläche, MIDI, Art-Net und vor allem das Timing der Engine
+  (gröbere Timer) – Markus testet auf seinem Windows-Rechner.
 Befehle: `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run dist`. Aufbau siehe `README.md`.
 Entwicklungshilfen (Umgebungsvariablen): `HEAVYLIGHT_NO_OUTPUT=1` (Art-Net aus), `HEAVYLIGHT_FRESH=1` (Demo-Show statt
 letzter Datei), `HEAVYLIGHT_VIEW=stage|looks|effects|chasers|midi|live|assistant|about`, `HEAVYLIGHT_SHOT=/pfad.png` (Screenshot im unsichtbaren Fenster und beenden,

@@ -7,7 +7,7 @@ Status: proof of concept.
 
 ## How to use
 
-Ready-made builds for macOS are on the [releases page](https://github.com/markuskaiser96/heavy-light/releases/latest).
+Ready-made builds for macOS and Windows are on the [releases page](https://github.com/markuskaiser96/heavy-light/releases/latest).
 To run HeavyLight from the source instead:
 
 ### Clone the repository
@@ -47,6 +47,17 @@ The app is not signed with an Apple developer account, so macOS does not open it
 After an update macOS may ask for the local network again, because it cannot tell that the new version
 comes from the same maker.
 
+### Build an app for Windows
+
+`npm run dist` on a Windows computer puts a setup file into `dist/`. It is not signed either, so Windows shows
+"Windows protected your PC" at the first start: choose "More info", then "Run anyway".
+
+Windows has no virtual MIDI ports, so HeavyLight cannot offer its own port there. Install
+[loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html), create a port and send to it from Reaper;
+HeavyLight listens on every MIDI input it finds.
+
+The Windows build is new and has been tried far less than the one for macOS.
+
 ### Publish a release
 
 ```
@@ -54,8 +65,8 @@ npm version minor            # or patch / major: sets the version, commits and t
 git push --follow-tags
 ```
 
-The pushed tag starts the workflow `.github/workflows/release.yml`. It runs the tests, builds the disk images
-and attaches them to a new release on GitHub.
+The pushed tag starts the workflow `.github/workflows/release.yml`. It runs the tests on macOS and Windows, builds the disk images
+and the setup file, and attaches them to a new release on GitHub.
 
 Installed apps ask GitHub for the newest release when they start and show a dot at the name in the top bar when
 there is one. Nothing is downloaded or installed by itself; a click on the name opens a dialog with the way to the

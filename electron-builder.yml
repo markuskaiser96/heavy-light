@@ -21,3 +21,10 @@ mac:
     NSLocalNetworkUsageDescription: HeavyLight sends light data (Art-Net) to the fixtures in your network.
 dmg:
   artifactName: ${productName}-${version}-mac-${arch}.${ext}
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  # No code signing certificate: Windows shows its SmartScreen warning at the first start.
+nsis:
+  artifactName: ${productName}-${version}-windows-${arch}-setup.${ext}

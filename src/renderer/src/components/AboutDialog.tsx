@@ -8,6 +8,8 @@ import { Toggle } from './ui'
 const HOW_TO: Record<string, string> = {
   darwin:
     'Download the disk image, quit HeavyLight and drag the new one into Applications over the old one. macOS asks once more whether it may open: System Settings, "Privacy & Security", "Open Anyway". Your shows stay where they are.',
+  win32:
+    'Download the setup file, quit HeavyLight and run it; it replaces the old version. Windows may warn about an unknown app: choose "More info", then "Run anyway". Your shows stay where they are.',
   other: 'Download the new version, quit HeavyLight and install it over the old one. Your shows stay where they are.'
 }
 
