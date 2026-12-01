@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { changedIds, discardItems, editBoth, editDraft, regrouped, saveItems, unsaved, type Drafts, type ItemKind } from '@shared/drafts'
 import { demoShow, emptyShow, normalizeShow } from '@shared/show'
 import type { Chaser, CustomEffect, EngineStatus, FixtureInstance, Layer, Look, Mapping, MidiEvent, Show, StageProp } from '@shared/types'
+import type { UpdateState } from '@shared/update'
 import type { HeavyApi } from '../../preload'
 
 declare global {
@@ -77,6 +78,10 @@ export interface State {
   notice: { kind: 'error' | 'info'; text: string } | null
   /** The dialog that describes the show for an AI assistant and takes its answer is open. */
   assistant: boolean
+  /** The dialog with the version and the updates is open. */
+  about: boolean
+  /** What is known about new versions; null until the main process answered. */
+  update: UpdateState | null
   past: Snapshot[]
   future: Snapshot[]
   lastEditKey: string
@@ -112,9 +117,9 @@ export interface State {
   load: (show: Show, path: string | null) => void
 }
 
-// `view=assistant` (a development aid) opens the assistant dialog over the scenes.
+// `view=assistant` and `view=about` (development aids) open that dialog over the scenes.
 const asked = new URLSearchParams(location.search).get('view')
-const initialView = asked === 'assistant' ? 'looks' : ((asked as View | null) ?? 'stage')
+const initialView = asked === 'assistant' || asked === 'about' ? 'looks' : ((asked as View | null) ?? 'stage')
 
 const same = (show: Show): Snapshot => ({ show, saved: show })
 
@@ -157,6 +162,8 @@ export const useStore = create<State>((set, get) => ({
   midiLog: [],
   notice: null,
   assistant: asked === 'assistant',
+  about: asked === 'about',
+  update: null,
   past: [],
   future: [],
   lastEditKey: '',

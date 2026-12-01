@@ -2700,3 +2700,74 @@ input[type='range']::-webkit-slider-thumb {
   opacity: 0.35;
   pointer-events: none;
 }
+
+/* About dialog and the hint at a new version */
+
+.brand-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.brand-button:hover {
+  background: var(--raised);
+}
+
+/* A new version is out. It takes no room, so nothing in the top bar moves. */
+.update-dot {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+
+.about-dialog {
+  width: 460px;
+}
+
+.about-update {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--raised);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.about-update .result-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.about-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.about-setting {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+}

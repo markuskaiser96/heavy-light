@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import type { FromEngine, ToEngine } from '@shared/types'
+import type { UpdateState } from '@shared/update'
 
 const api = {
   platform: process.platform,
@@ -20,6 +21,10 @@ const api = {
   saveShow: (args: { path: string | null; text: string; name: string }): Promise<string | null> => ipcRenderer.invoke('file:save', args),
   forgetShow: (): Promise<void> => ipcRenderer.invoke('file:forget'),
   copyText: (text: string): Promise<void> => ipcRenderer.invoke('clipboard:write', text),
+  /** Looks for a newer version. Without `force` only if the user allows it and the app is installed. */
+  checkUpdate: (force: boolean): Promise<UpdateState> => ipcRenderer.invoke('update:check', force),
+  enableUpdates: (on: boolean): Promise<void> => ipcRenderer.invoke('update:enable', on),
+  openReleases: (): Promise<void> => ipcRenderer.invoke('update:open'),
   importFixtures: (): Promise<{ name: string; text: string }[]> => ipcRenderer.invoke('file:import-fixtures')
 }
 

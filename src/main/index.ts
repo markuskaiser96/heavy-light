@@ -1,7 +1,8 @@
-import { app, BrowserWindow, clipboard, dialog, ipcMain, utilityProcess, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, net, shell, utilityProcess, type UtilityProcess } from 'electron'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import type { FromEngine, ToEngine } from '@shared/types'
+import { LATEST_RELEASE_API, newerRelease, RELEASES_URL, versionOf, type UpdateState } from '@shared/update'
 
 const SHOW_FILTER = [{ name: 'HeavyLight show', extensions: ['heavylight', 'json'] }]
 
@@ -13,7 +14,13 @@ let quitting = false
 
 const configPath = () => join(app.getPath('userData'), 'config.json')
 
-async function readConfig(): Promise<{ lastShow?: string }> {
+interface Config {
+  lastShow?: string
+  /** False when the user does not want HeavyLight to look for new versions at start. */
+  updates?: boolean
+}
+
+async function readConfig(): Promise<Config> {
   try {
     return JSON.parse(await readFile(configPath(), 'utf8'))
   } catch {
@@ -21,9 +28,34 @@ async function readConfig(): Promise<{ lastShow?: string }> {
   }
 }
 
-async function rememberShow(path: string | null): Promise<void> {
+async function writeConfig(patch: Config): Promise<void> {
+  const config = { ...(await readConfig()), ...patch }
   await mkdir(dirname(configPath()), { recursive: true })
-  await writeFile(configPath(), JSON.stringify({ lastShow: path ?? undefined }))
+  await writeFile(configPath(), JSON.stringify(config))
+}
+
+const rememberShow = (path: string | null): Promise<void> => writeConfig({ lastShow: path ?? undefined })
+
+/**
+ * Asks GitHub for the newest release. HeavyLight never installs anything by itself: the window only says that
+ * there is a new version. Without `force` this happens for an installed app only, and only if the user allows it.
+ */
+async function checkUpdate(force: boolean): Promise<UpdateState> {
+  const state: UpdateState = { current: app.getVersion(), latest: null, enabled: (await readConfig()).updates !== false, looked: 'no' }
+  // Development aid: HEAVYLIGHT_UPDATE=1.2.3 pretends that this version is out.
+  const pretended = versionOf(process.env.HEAVYLIGHT_UPDATE)
+  if (pretended) return { ...state, latest: pretended, looked: 'yes' }
+  if (!force && (!state.enabled || !app.isPackaged || process.env.HEAVYLIGHT_SHOT)) return state
+  try {
+    const answer = await net.fetch(LATEST_RELEASE_API, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(6000) })
+    // 404: nothing has been released yet.
+    if (answer.status === 404) return { ...state, looked: 'yes' }
+    if (!answer.ok) return { ...state, looked: 'failed' }
+    return { ...state, latest: newerRelease(await answer.json(), state.current), looked: 'yes' }
+  } catch {
+    // No internet is normal on stage.
+    return { ...state, looked: 'failed' }
+  }
 }
 
 function startEngine(): void {
@@ -144,6 +176,11 @@ ipcMain.handle('file:forget', () => rememberShow(null))
 
 // The description for an AI assistant goes to the clipboard from here: the sandboxed window may not always write to it.
 ipcMain.handle('clipboard:write', (_e, text: string) => clipboard.writeText(text))
+
+ipcMain.handle('update:check', (_e, force: boolean) => checkUpdate(force === true))
+ipcMain.handle('update:enable', (_e, on: boolean) => writeConfig({ updates: on === true }))
+// The window cannot name the address: only the page of the releases is ever opened.
+ipcMain.handle('update:open', () => shell.openExternal(RELEASES_URL))
 
 ipcMain.handle('file:import-fixtures', async () => {
   const result = await dialog.showOpenDialog(window!, {

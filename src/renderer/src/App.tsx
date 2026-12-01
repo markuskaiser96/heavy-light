@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { useEffect } from 'react'
+import { AboutDialog } from './components/AboutDialog'
 import { AssistantDialog } from './components/AssistantDialog'
 import { ChaserEditor, ChaserList } from './components/ChaserPanels'
 import { EffectEditor, EffectList } from './components/EffectPanels'
@@ -84,6 +85,9 @@ function connectEngine(): void {
     if (edited(s) !== edited(prev) || s.saved.name !== prev.saved.name) heavy.setDirty(edited(s), s.saved.name)
   })
 
+  // Only says that there is a new version; nothing is downloaded or installed.
+  void heavy.checkUpdate(false).then((update) => useStore.setState({ update }))
+
   void loadInitialShow().then(() => {
     const s = useStore.getState()
     heavy.setDirty(edited(s), s.saved.name)
@@ -141,6 +145,7 @@ export function App() {
   const view = useStore((s) => s.view)
   const notice = useStore((s) => s.notice)
   const assistant = useStore((s) => s.assistant)
+  const about = useStore((s) => s.about)
   const set = useStore((s) => s.set)
   const panels = useStore((s) => s.panels)
   const widths = { '--left-w': `${panels.left}px`, '--right-w': `${panels.right}px`, '--right-wide-w': `${panels.rightWide}px` } as React.CSSProperties
@@ -175,6 +180,7 @@ export function App() {
         {(view === 'live' || view === 'midi') && <SignalPanel />}
       </main>
       {assistant && <AssistantDialog onClose={() => set({ assistant: false })} />}
+      {about && <AboutDialog onClose={() => set({ about: false })} />}
       {notice && (
         <div className={`notice ${notice.kind}`} role="alert">
           {notice.text}

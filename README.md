@@ -7,6 +7,9 @@ Status: proof of concept.
 
 ## How to use
 
+Ready-made builds for macOS are on the [releases page](https://github.com/markuskaiser96/heavy-light/releases/latest).
+To run HeavyLight from the source instead:
+
 ### Clone the repository
 
 1. Install git from here: https://git-scm.com/
@@ -27,6 +30,36 @@ npm start
 
 On macOS start it from a terminal app that has the "Local Network" permission, otherwise
 unicast Art-Net is blocked by the system.
+
+### Build an app for macOS
+
+```
+npm run dist
+```
+
+This puts two disk images into `dist/`, one for Apple silicon (`arm64`) and one for Intel Macs (`x64`).
+The app is not signed with an Apple developer account, so macOS does not open it on the first try:
+
+1. Drag HeavyLight into the Applications folder and open it. macOS says it could not verify the app. Choose "Done".
+2. Open System Settings, "Privacy & Security", scroll down and click "Open Anyway" next to HeavyLight.
+3. When macOS asks whether HeavyLight may find devices in your local network, allow it. Without this no light data reaches the fixtures.
+
+After an update macOS may ask for the local network again, because it cannot tell that the new version
+comes from the same maker.
+
+### Publish a release
+
+```
+npm version minor            # or patch / major: sets the version, commits and tags it
+git push --follow-tags
+```
+
+The pushed tag starts the workflow `.github/workflows/release.yml`. It runs the tests, builds the disk images
+and attaches them to a new release on GitHub.
+
+Installed apps ask GitHub for the newest release when they start and show a dot at the name in the top bar when
+there is one. Nothing is downloaded or installed by itself; a click on the name opens a dialog with the way to the
+download page. The same dialog switches the check off.
 
 ## How it works
 

@@ -274,9 +274,29 @@ Entscheidungen mit Markus (ersetzen die Vorschläge in Abschnitt 2, wo sie abwei
   - Neue Art von Eintrag (z. B. etwas neben Scenes/Flows): Liste im Request, `Plan`, `applyPlan`, `requestOf` und Test
     „reads back the show" erweitern.
   `HEAVYLIGHT_VIEW=assistant` öffnet den Dialog (für Screenshots). Noch nicht mit einem echten LLM durchgespielt.
-Befehle: `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`. Aufbau siehe `README.md`.
+- **Build für macOS** (seit 1.12.2026): `npm run dist` (electron-builder, `electron-builder.yml`) erzeugt in `dist/` je ein DMG
+  für arm64 und x64. Ohne Apple-Developer-Konto: nur ad hoc signiert (`identity: '-'`), nicht notarisiert; Nutzer müssen
+  einmal über Systemeinstellungen → „Datenschutz & Sicherheit" → „Dennoch öffnen" gehen (Anleitung im README).
+  `NSLocalNetworkUsageDescription` ist gesetzt. Nur `@julusian/midi` steht unter `dependencies` (wird mit seinen fertigen
+  Binaries eingepackt, `npmRebuild: false`); alles, was Vite bündelt, gehört nach `devDependencies`, sonst landet es
+  doppelt in der App. Geprüft: gepackte arm64-App startet, Engine und MIDI-Ports laufen. Nicht geprüft: Installation aus
+  dem DMG auf einem fremden Mac, Art-Net aus der gepackten App (Lokales-Netzwerk-Abfrage), x64-Build. Kein App-Icon.
+  Windows/Linux-Ziele fehlen noch.
+- **Releases und Update-Hinweis** (seit 1.12.2026): Ein gepushtes Tag `v<Version>` startet `.github/workflows/release.yml`
+  (macOS-Runner: Typecheck, Tests, `npm run dist`, `gh release create` mit den DMGs). Ablauf: `npm version minor|patch`,
+  dann `git push --follow-tags`; Tag und `package.json`-Version müssen übereinstimmen. Die App fragt beim Start
+  `releases/latest` der GitHub-API (`checkUpdate()` in `src/main/index.ts`, Vergleich in `src/shared/update.ts`, Tests
+  `tests/update.test.ts`) – nur gepackt, nur wenn nicht abgeschaltet (`updates` in `config.json`), nie bei Screenshots.
+  Gibt es eine neuere Version: Punkt am Logo in der Kopfleiste (bewusst ohne Platzbedarf, eine Plakette hatte „Blackout"
+  aus dem Fenster geschoben); Klick aufs Logo öffnet `AboutDialog.tsx` (Version, „Open the download page", „Look for a
+  new version", Schalter für die Prüfung beim Start). Es wird nie etwas von selbst geladen oder installiert (Show darf
+  nicht gestört werden; ohne Developer-ID ginge Auto-Update auf dem Mac ohnehin nicht). Mit Developer-Konto später auf
+  `electron-updater` umstellen. `HEAVYLIGHT_UPDATE=1.2.3` täuscht eine neue Version vor, `HEAVYLIGHT_VIEW=about` öffnet
+  den Dialog. Noch nicht geprüft: der Workflow selbst (läuft erst mit dem ersten Tag) und die echte Abfrage aus einer
+  installierten App gegen ein vorhandenes Release.
+Befehle: `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run dist`. Aufbau siehe `README.md`.
 Entwicklungshilfen (Umgebungsvariablen): `HEAVYLIGHT_NO_OUTPUT=1` (Art-Net aus), `HEAVYLIGHT_FRESH=1` (Demo-Show statt
-letzter Datei), `HEAVYLIGHT_VIEW=stage|looks|effects|chasers|midi|live|assistant`, `HEAVYLIGHT_SHOT=/pfad.png` (Screenshot im unsichtbaren Fenster und beenden,
+letzter Datei), `HEAVYLIGHT_VIEW=stage|looks|effects|chasers|midi|live|assistant|about`, `HEAVYLIGHT_SHOT=/pfad.png` (Screenshot im unsichtbaren Fenster und beenden,
 Wartezeit per `HEAVYLIGHT_SHOT_DELAY` in ms).
 
 Hardware-Test am 18.11.2026 durch Markus: funktioniert einwandfrei. Beobachtung von Markus: Die Terminal-App, aus der

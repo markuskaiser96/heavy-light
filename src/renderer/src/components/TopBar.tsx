@@ -44,6 +44,7 @@ export function TopBar() {
   const canRedo = useStore((s) => s.future.length > 0)
   const status = useStore((s) => s.status)
   const edit = useStore((s) => s.edit)
+  const latest = useStore((s) => s.update?.latest ?? null)
   const master = status?.master ?? 1
   const blackout = status?.blackout ?? false
   const output = status?.output ?? true
@@ -52,8 +53,15 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="brand">
-        <span className="brand-mark" aria-hidden />
-        <span className="brand-name">HeavyLight</span>
+        <button
+          className="brand-button"
+          title={latest ? `Version ${latest} is available. Click to see how to get it.` : 'About HeavyLight: version and updates'}
+          onClick={() => useStore.setState({ about: true })}
+        >
+          <span className="brand-mark" aria-hidden />
+          <span className="brand-name">HeavyLight</span>
+          {latest && <span className="update-dot" aria-label={`Version ${latest} is available`} />}
+        </button>
       </div>
 
       <div className="show-name">

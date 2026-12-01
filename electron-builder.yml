@@ -1,0 +1,23 @@
+appId: io.github.markuskaiser96.heavylight
+productName: HeavyLight
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+  # The MIDI module ships ready-made binaries; its sources are not needed in the app.
+  - '!node_modules/@julusian/midi/{src-cpp,vendor,binding.gyp}'
+# The MIDI module comes with binaries for every platform, so nothing is compiled while packaging.
+npmRebuild: false
+mac:
+  category: public.app-category.music
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  # No Apple developer account: sign only locally ("ad hoc"). Apple silicon refuses apps without any signature.
+  identity: '-'
+  hardenedRuntime: false
+  extendInfo:
+    NSLocalNetworkUsageDescription: HeavyLight sends light data (Art-Net) to the fixtures in your network.
+dmg:
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
