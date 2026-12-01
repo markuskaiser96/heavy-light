@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { useEffect } from 'react'
+import { AssistantDialog } from './components/AssistantDialog'
 import { ChaserEditor, ChaserList } from './components/ChaserPanels'
 import { EffectEditor, EffectList } from './components/EffectPanels'
 import { FlowGraph } from './components/FlowGraph'
@@ -139,6 +140,7 @@ function useShortcuts(): void {
 export function App() {
   const view = useStore((s) => s.view)
   const notice = useStore((s) => s.notice)
+  const assistant = useStore((s) => s.assistant)
   const set = useStore((s) => s.set)
   const panels = useStore((s) => s.panels)
   const widths = { '--left-w': `${panels.left}px`, '--right-w': `${panels.right}px`, '--right-wide-w': `${panels.rightWide}px` } as React.CSSProperties
@@ -172,6 +174,7 @@ export function App() {
         {view === 'chasers' && <ChaserEditor />}
         {(view === 'live' || view === 'midi') && <SignalPanel />}
       </main>
+      {assistant && <AssistantDialog onClose={() => set({ assistant: false })} />}
       {notice && (
         <div className={`notice ${notice.kind}`} role="alert">
           {notice.text}

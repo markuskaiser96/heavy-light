@@ -1,4 +1,4 @@
-import { FilePlus2, FolderOpen, Power, Redo2, Save, Undo2 } from 'lucide-react'
+import { FilePlus2, FolderOpen, Power, Redo2, Save, Sparkles, Undo2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { MidiEvent } from '@shared/types'
 import { newShow, openShow, saveShow, useStore, type View } from '../store'
@@ -77,6 +77,10 @@ export function TopBar() {
         </button>
         <button className="icon" title="Redo" disabled={!canRedo} onClick={() => useStore.getState().redo()}>
           <Redo2 size={16} />
+        </button>
+        <span className="sep" />
+        <button className="icon" title="Build with an AI assistant: copy a description of HeavyLight and this show for it, and apply what it answers" onClick={() => useStore.setState({ assistant: true })}>
+          <Sparkles size={16} />
         </button>
       </div>
 

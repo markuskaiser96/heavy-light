@@ -75,6 +75,8 @@ export interface State {
   status: EngineStatus | null
   midiLog: MidiEvent[]
   notice: { kind: 'error' | 'info'; text: string } | null
+  /** The dialog that describes the show for an AI assistant and takes its answer is open. */
+  assistant: boolean
   past: Snapshot[]
   future: Snapshot[]
   lastEditKey: string
@@ -110,7 +112,9 @@ export interface State {
   load: (show: Show, path: string | null) => void
 }
 
-const initialView = (new URLSearchParams(location.search).get('view') as View | null) ?? 'stage'
+// `view=assistant` (a development aid) opens the assistant dialog over the scenes.
+const asked = new URLSearchParams(location.search).get('view')
+const initialView = asked === 'assistant' ? 'looks' : ((asked as View | null) ?? 'stage')
 
 const same = (show: Show): Snapshot => ({ show, saved: show })
 
@@ -152,6 +156,7 @@ export const useStore = create<State>((set, get) => ({
   status: null,
   midiLog: [],
   notice: null,
+  assistant: asked === 'assistant',
   past: [],
   future: [],
   lastEditKey: '',

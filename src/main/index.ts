@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, utilityProcess, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, utilityProcess, type UtilityProcess } from 'electron'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import type { FromEngine, ToEngine } from '@shared/types'
@@ -141,6 +141,9 @@ ipcMain.handle('file:save', async (_e, args: { path: string | null; text: string
 })
 
 ipcMain.handle('file:forget', () => rememberShow(null))
+
+// The description for an AI assistant goes to the clipboard from here: the sandboxed window may not always write to it.
+ipcMain.handle('clipboard:write', (_e, text: string) => clipboard.writeText(text))
 
 ipcMain.handle('file:import-fixtures', async () => {
   const result = await dialog.showOpenDialog(window!, {

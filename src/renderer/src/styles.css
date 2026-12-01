@@ -2091,6 +2091,110 @@ input[type='range']::-webkit-slider-thumb {
 
 /* ---------- picking looks for a chaser ---------- */
 
+.assistant-dialog {
+  width: 640px;
+}
+
+.assistant-step {
+  display: grid;
+  gap: 8px;
+}
+
+.assistant-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--raised-2);
+  color: var(--accent);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.assistant-dialog textarea {
+  font: inherit;
+  width: 100%;
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.assistant-dialog textarea.code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11.5px;
+}
+
+.assistant-row .button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.assistant-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.assistant-result {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ok);
+  border-radius: var(--radius);
+  background: var(--raised);
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.assistant-result.failed {
+  border-left-color: var(--danger);
+}
+
+.assistant-result .result-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.assistant-result .result-title svg {
+  color: var(--ok);
+  flex: none;
+}
+
+.assistant-result.failed .result-title svg,
+.assistant-result .result-title.note svg {
+  color: var(--accent);
+}
+
+.assistant-result.failed .result-title svg {
+  color: var(--danger);
+}
+
+.assistant-result ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.assistant-result .problems {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 .pick-dialog {
   width: 560px;
   /* The list scrolls, not the dialog: search and buttons stay in reach. */

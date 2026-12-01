@@ -59,6 +59,14 @@ unicast Art-Net is blocked by the system.
   crossfades. Drag from the dot of a node onto another node to link them; Delete removes nodes and arrows.
 - **Live**: pads for every scene, master, blackout, MIDI monitor and timing measurements.
 
+### Building with an AI assistant
+
+HeavyLight has no AI built in and needs no account. The sparkle button in the top bar copies a text that
+explains the program and the open show (no network addresses). Paste it into the assistant of your choice
+together with what you want, e.g. "a white dot that runs up every beam on each beat". It answers with
+step-by-step instructions, or with a request (JSON) that you paste back: HeavyLight checks it, shows what it
+would create, and puts the scenes, effects, flows and groups into the show in one undo step.
+
 On macOS and Linux the app opens a virtual MIDI port named `HeavyLight`; pick it as MIDI output
 in the DAW. On Windows use a loopback port such as loopMIDI.
 
