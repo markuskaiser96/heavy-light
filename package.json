@@ -11,7 +11,8 @@
     "start": "electron-vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "dist": "electron-vite build && electron-builder --publish never"
+    "dist": "electron-vite build && electron-builder --publish never",
+    "icon": "electron build/render-icon.js"
   },
   "devDependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.0",

@@ -280,7 +280,7 @@ Entscheidungen mit Markus (ersetzen die Vorschläge in Abschnitt 2, wo sie abwei
   `NSLocalNetworkUsageDescription` ist gesetzt. Nur `@julusian/midi` steht unter `dependencies` (wird mit seinen fertigen
   Binaries eingepackt, `npmRebuild: false`); alles, was Vite bündelt, gehört nach `devDependencies`, sonst landet es
   doppelt in der App. Geprüft: gepackte arm64-App startet, Engine und MIDI-Ports laufen. Nicht geprüft: Installation aus
-  dem DMG auf einem fremden Mac, Art-Net aus der gepackten App (Lokales-Netzwerk-Abfrage), x64-Build. Kein App-Icon.
+  dem DMG auf einem fremden Mac, Art-Net aus der gepackten App (Lokales-Netzwerk-Abfrage), x64-Build.
   Windows/Linux-Ziele fehlen noch.
 - **Releases und Update-Hinweis** (seit 1.12.2026): Ein gepushtes Tag `v<Version>` startet `.github/workflows/release.yml`
   (macOS-Runner: Typecheck, Tests, `npm run dist`, `gh release create` mit den DMGs). Ablauf: `npm version minor|patch`,
@@ -300,6 +300,10 @@ Entscheidungen mit Markus (ersetzen die Vorschläge in Abschnitt 2, wo sie abwei
   lädt beim ersten Mal NSIS von GitHub). Kein virtueller MIDI-Port unter Windows (loopMIDI nötig, Hinweis im Live-Tab).
   **Unter Windows noch nichts getestet**: Start, Oberfläche, MIDI, Art-Net und vor allem das Timing der Engine
   (gröbere Timer) – Markus testet auf seinem Windows-Rechner.
+- **App-Icon** (seit 1.12.2026): Quelle `build/icon.svg` (der leuchtende Beam aus der Kopfleiste, flankiert von zwei
+  gedimmten, auf dunkler Kachel). `npm run icon` (`build/render-icon.js`, rendert mit Electron) erzeugt daraus
+  `build/icon-mac.png` (Kachel 824 px mit Rand, wie macOS es erwartet) und `build/icon-win.png` (randlos); beide PNGs sind
+  eingecheckt, electron-builder macht daraus icns/ico. Nach Änderungen am SVG `npm run icon` laufen lassen.
 Befehle: `npm run dev`, `npm test`, `npm run typecheck`, `npm run build`, `npm run dist`. Aufbau siehe `README.md`.
 Entwicklungshilfen (Umgebungsvariablen): `HEAVYLIGHT_NO_OUTPUT=1` (Art-Net aus), `HEAVYLIGHT_FRESH=1` (Demo-Show statt
 letzter Datei), `HEAVYLIGHT_VIEW=stage|looks|effects|chasers|midi|live|assistant|about`, `HEAVYLIGHT_SHOT=/pfad.png` (Screenshot im unsichtbaren Fenster und beenden,

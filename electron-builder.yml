@@ -10,6 +10,7 @@ files:
 # The MIDI module comes with binaries for every platform, so nothing is compiled while packaging.
 npmRebuild: false
 mac:
+  icon: build/icon-mac.png
   category: public.app-category.music
   target:
     - target: dmg
@@ -22,6 +23,7 @@ mac:
 dmg:
   artifactName: ${productName}-${version}-mac-${arch}.${ext}
 win:
+  icon: build/icon-win.png
   target:
     - target: nsis
       arch: [x64]
