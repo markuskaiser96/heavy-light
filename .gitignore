@@ -7,6 +7,3 @@ dist/
 # IDE
 .idea/
 *.iml
-
-# Private project briefing
-CLAUDE.md
